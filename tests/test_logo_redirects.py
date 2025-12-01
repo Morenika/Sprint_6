@@ -1,7 +1,5 @@
 import pytest
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from pages.main_page import MainPage
 
 
@@ -28,15 +26,10 @@ def test_logo_redirects(driver, click_method, expects_new_tab, expected_url_part
         getattr(page, click_method)()
 
     if expects_new_tab:
-        with allure.step("Ожидаем открытия новой вкладки и переключаемся"):
-            WebDriverWait(driver, 10).until(lambda d: len(d.window_handles) > 1)
-            driver.switch_to.window(driver.window_handles[1])
-
-        with allure.step("Ждём, пока URL изменится с 'about:blank'"):
-            WebDriverWait(driver, 10).until(lambda d: d.current_url != "about:blank")
+        page.switch_to_yandex_tab()
     else:
         with allure.step("Ожидаем редиректа в том же окне"):
-            WebDriverWait(driver, 10).until(lambda d: expected_url_part in d.current_url)
+            page.wait_until_url_contains(expected_url_part)
 
     with allure.step(f"Проверяем, что URL содержит '{expected_url_part}'"):
         assert expected_url_part in driver.current_url

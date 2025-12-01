@@ -1,19 +1,21 @@
-# locators/order_page_locators.py
+from selenium.webdriver.common.by import By
 
 class OrderPageLocators:
-    FIRST_NAME = "//input[@placeholder='* Имя']"
-    LAST_NAME = "//input[@placeholder='* Фамилия']"
-    ADDRESS = "//input[@placeholder='* Адрес: куда привезти заказ']"
-    METRO_STATION = "//input[@placeholder='* Станция метро']"
-    PHONE = "//input[@placeholder='* Телефон: на него позвонит курьер']"
-    NEXT_BUTTON = "//button[text()='Далее']"
+    FIRST_NAME = (By.XPATH, "//input[@placeholder='* Имя']")
+    LAST_NAME = (By.XPATH, "//input[@placeholder='* Фамилия']")
+    ADDRESS = (By.XPATH, "//input[@placeholder='* Адрес: куда привезти заказ']")
+    METRO_STATION = (By.XPATH, "//input[@placeholder='* Станция метро']")
+    METRO_OPTION = (By.CLASS_NAME, "select-search__option")
+    PHONE = (By.XPATH, "//input[@placeholder='* Телефон: на него позвонит курьер']")
+    NEXT_BUTTON = (By.XPATH, "//button[text()='Далее']")
 
-    DATE = "//input[@placeholder='* Когда привезти самокат']"
-    RENT_DROPDOWN = "//div[@class='Dropdown-control']"
+    DATE = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']")
+    RENT_DROPDOWN = (By.XPATH, "//div[@class='Dropdown-control']")
+
     RENT_OPTION_TEMPLATE = "//div[@class='Dropdown-option' and contains(text(), '{}')]"
 
-    COLOR_BLACK = "black"
-    COMMENT = "//input[@placeholder='Комментарий для курьера']"
-    SUBMIT_BUTTON = "//button[text()='Заказать']"
-    CONFIRM_BUTTON = "//div[contains(@class,'Order_Buttons')]/button[text()='Да']"
-    SUCCESS_MODAL = "//div[contains(@class, 'Order_ModalHeader')]"
+    COLOR_BLACK = (By.ID, "black")
+    COMMENT = (By.XPATH, "//input[@placeholder='Комментарий для курьера']")
+    SUBMIT_BUTTON = (By.XPATH, "//button[text()='Заказать']")
+    CONFIRM_BUTTON = (By.XPATH, "//div[contains(@class,'Order_Buttons')]/button[text()='Да']")
+    SUCCESS_MODAL = (By.XPATH, "//div[contains(@class, 'Order_ModalHeader')]")

@@ -2,7 +2,7 @@ import pytest
 import allure
 from pages.main_page import MainPage
 
-# Ожидаемые ответы на вопросы FAQ
+# Ожидаемые ответы на вопросы
 expected_answers = [
     "Сутки — 400 рублей. Оплата курьеру — наличными или картой.",
     "Пока что у нас так: один заказ — один самокат. Если хотите покататься с друзьями, можете просто сделать несколько заказов — один за другим.",
@@ -14,6 +14,7 @@ expected_answers = [
     "Да, обязательно. Всем самокатов! И Москве, и Московской области."
 ]
 
+# Заголовки вопросов
 question_titles = [
     "Сколько это стоит?",
     "Можно ли несколько самокатов?",
@@ -25,19 +26,18 @@ question_titles = [
     "Где работаете?"
 ]
 
-@pytest.mark.parametrize(
-    "index,expected",
-    list(enumerate(expected_answers)),
-    ids=question_titles
-)
-
+# Параметризация с читаемыми ID для Allure и Pytest
+@pytest.mark.parametrize("index,expected", list(enumerate(expected_answers)), ids=question_titles)
 @allure.story("FAQ: Вопросы о важном")
 @allure.severity(allure.severity_level.NORMAL)
-@allure.title("FAQ вопрос открывает корректный ответ №{index}")
 def test_faq_question_opens_correct_answer(driver, index, expected):
+    # Заголовок для Allure отчёта
+    allure.dynamic.title(f"FAQ: {question_titles[index]}")
+
     page = MainPage(driver)
     page.open()
     page.accept_cookies()
     page.click_faq_question_by_index(index)
     actual = page.get_faq_answer_text_by_index(index)
+
     assert actual == expected
